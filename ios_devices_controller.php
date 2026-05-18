@@ -45,7 +45,9 @@ class Ios_devices_controller extends Module_controller
         
         $sql = "SELECT serial, device_class, firmware_version_string, build_version, connected, product_type, use_count, region_info, imei, meid, ios_id, family_id, prefpath
                         FROM ios_devices 
-                        WHERE serial_number = '$serial_number'";
+                        LEFT JOIN reportdata USING (serial_number)
+                        ".get_machine_group_filter()."
+                        AND serial_number = '$serial_number'";
         
         $queryobj = new Ios_devices_model();
         $ios_devices_tab = $queryobj->query($sql);

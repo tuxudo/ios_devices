@@ -3,12 +3,10 @@
 import os
 import subprocess
 import sys
-# import plistlib
 import re
 import glob
 from datetime import datetime, timedelta, tzinfo
 
-sys.path.insert(0, '/usr/local/munki')
 sys.path.insert(0, '/usr/local/munkireport')
 
 from munkilib import FoundationPlist
