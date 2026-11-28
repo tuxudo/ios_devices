@@ -1,0 +1,22 @@
+i18n_title: ios_devices.ios_devices
+js_link: module/ios_devices/js/ios_devices
+not_null_column: ios_devices.serial
+table:
+  - column: machine.computer_name
+    i18n_header: listing.computername
+    formatter: clientDetail
+    tab_link: ios_devices-tab
+  - column: reportdata.serial_number
+    i18n_header: serial
+  - {i18n_header: ios_devices.serial, column: ios_devices.serial}
+  - {i18n_header: ios_devices.device_class, column: ios_devices.device_class}
+  - {i18n_header: ios_devices.firmware_version_string, column: ios_devices.firmware_version_string}
+  - {i18n_header: ios_devices.build_version, column: ios_devices.build_version}
+  - {i18n_header: ios_devices.connected, column: ios_devices.connected, formatter: formatIosDevicesConnected}
+  - {i18n_header: ios_devices.product_type, column: ios_devices.product_type}
+  - {i18n_header: ios_devices.use_count, column: ios_devices.use_count}
+  - {i18n_header: ios_devices.region_info, column: ios_devices.region_info}
+  - {i18n_header: ios_devices.imei, column: ios_devices.imei}
+  - {i18n_header: ios_devices.meid, column: ios_devices.meid}
+  - {i18n_header: ios_devices.ios_id, column: ios_devices.ios_id}
+  - {i18n_header: ios_devices.prefpath, column: ios_devices.prefpath}

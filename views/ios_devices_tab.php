@@ -1,5 +1,6 @@
 <div id="ios_devices-tab"></div>
-<h2 data-i18n="ios_devices.ios_devices"></h2>
+
+<h2><span data-i18n="ios_devices.ios_devices"></span></h2>
 <div id="ios_devices-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
 <script>
