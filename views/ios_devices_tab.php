@@ -1,11 +1,6 @@
 <div id="ios_devices-tab"></div>
 
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/ios_devices/ios_devices" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<h2><i class="fa fa-mobile"></i> <span data-i18n="ios_devices.ios_devices"></span></h2>
+<h2><span data-i18n="ios_devices.ios_devices"></span></h2>
 <div id="ios_devices-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
 <script>
