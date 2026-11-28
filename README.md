@@ -22,4 +22,3 @@ Table Schema
 * use_count - INT(11) - Number of times device was connected
 * imei - VARCHAR(255) - IMEI of device
 * meid - VARCHAR(255) - MEID of device
-

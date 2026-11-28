@@ -3,10 +3,12 @@
 import os
 import subprocess
 import sys
+import plistlib
 import re
 import glob
 from datetime import datetime, timedelta, tzinfo
 
+sys.path.insert(0, '/usr/local/munki')
 sys.path.insert(0, '/usr/local/munkireport')
 
 from munkilib import FoundationPlist
@@ -51,12 +53,32 @@ def process_prefs(prefs):
                 if item == 'Build Version':
                     preffile['build_version'] = pl["Devices"][device][item]
                 elif item == 'Connected':
-                    connected = str(pl["Devices"][device][item])                    
-                    date_str, tz = connected[:-5], connected[-5:]
-                    dt_utc = datetime.strptime(date_str.strip(), "%Y-%m-%d %H:%M:%S")
-                    dt = dt_utc.replace(tzinfo=FixedOffset(tz))
-                    utc_naive = dt.replace(tzinfo=None) - dt.utcoffset()
-                    preffile['connected'] = int((utc_naive - datetime(1970, 1, 1)).total_seconds())
+                    try:
+                        connected = str(pl["Devices"][device][item])
+                        date_str, tz = connected[:-5], connected[-5:]
+                        date_str = date_str.strip()
+                        
+                        # Handle AM/PM format if present
+                        if " AM" in date_str or " PM" in date_str:
+                            # Parse with AM/PM format
+                            try:
+                                dt_utc = datetime.strptime(date_str, "%Y-%m-%d %I:%M:%S %p")
+                            except:
+                                # Try without seconds
+                                dt_utc = datetime.strptime(date_str, "%Y-%m-%d %I:%M %p")
+                        else:
+                            # Parse 24-hour format
+                            try:
+                                dt_utc = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
+                            except:
+                                # Try without seconds
+                                dt_utc = datetime.strptime(date_str, "%Y-%m-%d %H:%M")
+                        dt = dt_utc.replace(tzinfo=FixedOffset(tz))
+                        utc_naive = dt.replace(tzinfo=None) - dt.utcoffset()
+                        preffile['connected'] = int((utc_naive - datetime(1970, 1, 1)).total_seconds())
+                    except Exception as e:
+                        # If date parsing fails, skip this field
+                        pass
                 elif item == 'Device Class':
                     preffile['device_class'] = pl["Devices"][device][item]
                 elif item == 'Family ID':
@@ -112,6 +134,7 @@ def main():
     result = process_prefs(prefs)
     
     # Write iOS devices results to cache
+
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'ios_devices.plist')
     FoundationPlist.writePlist(result, output_plist)

@@ -1,6 +1,7 @@
 <?php
 
 return array(
+    'icon' => 'fa-mobile',
     'client_tabs' => array(
         'ios_devices-tab' => array('view' => 'ios_devices_tab', 'i18n' => 'ios_devices.ios_devices', 'badge' => 'ios_devices-cnt'),
     ),
